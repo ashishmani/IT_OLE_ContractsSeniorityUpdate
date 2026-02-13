@@ -1,0 +1,178 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="UploadOutputFiletoSharepoint" this:UploadOutputFiletoSharepoint.in_Config="[Nothing]" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="In_FIleDetails" Type="InArgument(x:String)" />
+    <x:Property Name="in_SharePointUploadPath" Type="InArgument(x:String)" />
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+  </x:Members>
+  <this:UploadOutputFiletoSharepoint.In_FIleDetails>
+    <InArgument x:TypeArguments="x:String">
+      <Literal x:TypeArguments="x:String" Value="" />
+    </InArgument>
+  </this:UploadOutputFiletoSharepoint.In_FIleDetails>
+  <this:UploadOutputFiletoSharepoint.in_SharePointUploadPath>
+    <InArgument x:TypeArguments="x:String">
+      <Literal x:TypeArguments="x:String" Value="" />
+    </InArgument>
+  </this:UploadOutputFiletoSharepoint.in_SharePointUploadPath>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>556,1328.6666666666667</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>UploadOutputFiletoSharepoint_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Numerics</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>Microsoft.Win32.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="UploadOutputFiletoSharepoint" sap:VirtualizedContainerService.HintSize="895.9999999999999,1149.3333333333333" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Always" DisplayName="Use Browser Chrome: _RPA Automation - Documents - Contratti Aggiornati - All Documents" sap:VirtualizedContainerService.HintSize="454.6666666666667,1126.6666666666667" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" OpenMode="Always" ScopeGuid="0691ea6c-d379-43fa-b351-5d3b6a57b1c0" Version="V2">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="416,884.6666666666666" sap2010:WorkflowViewState.IdRef="Sequence_2">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click the 'Upload' button" sap:VirtualizedContainerService.HintSize="382,191.33333333333334" sap2010:WorkflowViewState.IdRef="NClick_1" InteractionMode="DebuggerApi" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="0691ea6c-d379-43fa-b351-5d3b6a57b1c0" Timeout="[CDbl(in_Config(&quot;ShortTimeout&quot;).ToString())]" Version="V3">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable BrowserURL="inoffice.sharepoint.com/sites/a_RPAAutomation/Shared%20Documents/Forms/AllItems.aspx" CVScreenId="f4756e46-3ac9-4f28-a5a9-c8f128dea231" DesignTimeRectangle="591, 343, 157, 48" DesignTimeScaleFactor="1.5" ElementType="Text" FullSelectorArgument="&lt;webctrl aaname='Upload' parentid='appRoot' innertext='Upload' visibleinnertext='Upload' /&gt;" Guid="53c4b158-75d6-4dd0-8560-b7c36d4e4da9" InformativeScreenshot="c6c1d142221b033947259932953c346d.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='*RPA Automation*' /&gt;" SearchSteps="Selector" Version="V4" Visibility="Interactive" WaitForReadyArgument="Complete">
+                  <uix:TargetAnchorable.Anchors>
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="4">
+                      <uix:Target CVScreenId="f4756e46-3ac9-4f28-a5a9-c8f128dea231" CvTextArea="638, 357, 67, 25" CvTextArgument="Upload" CvType="Text" DesignTimeRectangle="589, 341, 161, 52" ElementType="Button" FuzzySelectorArgument="&lt;webctrl aaname='Upload' aria-role='menuitem' tag='BUTTON' type='button' class='item_0857d713' check:innerText='Upload' /&gt;" Guid="c7a2ffa1-ffde-4e08-ba5e-a7d19eabacfe" ImageBase64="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" SearchSteps="FuzzySelector, Image, CV" />
+                    </scg:List>
+                  </uix:TargetAnchorable.Anchors>
+                </uix:TargetAnchorable>
+              </uix:NClick.Target>
+            </uix:NClick>
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Files'" sap:VirtualizedContainerService.HintSize="382,191.33333333333334" sap2010:WorkflowViewState.IdRef="NClick_2" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="0691ea6c-d379-43fa-b351-5d3b6a57b1c0" Timeout="[CDbl(in_Config(&quot;ShortTimeout&quot;).ToString())]" Version="V3">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable BrowserURL="https://inoffice.sharepoint.com/sites/a_RPAAutomation/Shared%20Documents/Forms/AllItems.aspx?id=%2Fsites%2Fa%5FRPAAutomation%2FShared%20Documents%2FAggiornamento%20ORE%20ROL%2FContratti%20Aggiornati&amp;viewid=9a9fe1ab%2De190%2D48e4%2D8123%2D1f851b8ee644&amp;e=5%3Adf66f7e19f75428dbf33f6dbf6b0d96c&amp;sharingv2=true&amp;fromShare=true&amp;at=9&amp;CID=76fc60e4%2D3489%2D4f9f%2D9a05%2D11c186bab532&amp;FolderCTID=0x012000138AB583B7B4EF49A4C6F40535A253DC" CVScreenId="b4e75ff1-01a7-441d-b347-ea373d9eeaae" CvTextArea="680, 404, 40, 19" CvTextArgument="Files" CvType="Text" DesignTimeRectangle="681, 385, 204, 54" DesignTimeScaleFactor="1.5" ElementType="Text" FullSelectorArgument="&lt;webctrl parentid='command-bar-menu-id' tag='SPAN' aaname='Files' /&gt;" FuzzySelectorArgument="&lt;webctrl parentid='command-bar-menu-id' tag='SPAN' aaname='Files' type='' class='ms-ContextualMenu-itemText label-206' check:text='Files' /&gt;" Guid="124b390a-d3d0-4dfb-964d-d16f29abfae3" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAANAAAAA6CAYAAADBe9eQAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAFiUAABYlAUlSJPAAAAMzSURBVHhe7d3LS1RhGIDx+ZMqyszalilkLVIjSwsqNPLSJi81kQalkFvbqDuXqZNGk2ALExMvge0Mc+NKwRTv9zfeb86IY2PpeRk61PODd+GZz9HNwznfOTKGtra2hGEYfxPa3NwUhmH8TWhtbU0YhvE3oZ2dHWEYxt+EBIBvBAQYEBBgQECAAQEBBgQEGBAQYEBAgAEBAQYEBBgQEGBAQIABAQEGBAQYEBBgQECAAQEBBgQEGBAQYOAroJGREcm6mCnvuru9I7FjJ44fk86ODu8I8O9LCGhy8rtkZ2e5EPaPHtfXFQEBMUkDKi8vk9dNTQnT0tIsMzMz3spfERD+R0kD8hMBAeF/RECAga+AksVyUEDb29syMDAg9+7ekbRTJyX9dJpUVVXK1NSUtyJGP6Tuy+iolJU+cGt0bVFRoQwNDXkrgOBJaUAaRaSzU86dzZDa2mfS19cn7e1vpPDmDblyOUcmJia8lSJdXW8l40y6PK6plo+9vfIhGpX7JcV//F2AvymlAX0dG5PMC+elv/+TiylOb0bcvlUkz+vqZGNjQ5aWluRhRYVUVT6SlZUVb1Xs7LW4uOh9BQRP0oA0hP1TU10tq6urbt1hAtJPrm9sfJXwfXu1NDdLQcF1mZ2d3Q2ovKxUFhYWvBVA8CUNKNlt7Egk4s4W6jABaQglxcXu2EGjP0t/ZvxST/c9ugfS99IAgaBL2SXc3NwPt9fRGwaDg5+TzvDw8O4lml6u6aVeXu5V9z45OZckGn1PSAi0lAU0Pz/v9jnh8BP3f1QOS0OK343T92ttbUnYPwFBkrKA9HJPbxJcy8+X6elpd+wolpeX3dlLI9QYgSBKWUCqp6fH7Wt0D7X/Uuzb+Lgbpa/pjYS99FhDQ73bR3FjAUGV0oD0LKLPf/S4PtPRZzv6jOdpOOwelur3KN0v6ZlGj+vr+ryo/uUL91xIby5wCYegSmlAan193d3By8/Lda9rOBqT/nWC7nfia9ra2n67BgiihIAAHA0BAQYEBBgQEGBAQIABAQEGBAQYEBBgQECAAQEBBgQEGBAQYEBAgAEBAQYEBBgQEGBAQIABAQEGBAT4JvITQYcxwfsvYlsAAAAASUVORK5CYII=" InformativeScreenshot="405275b8d17e7eccf612367536ea10dc.png" ScopeSelectorArgument="&lt;html app='chrome.exe' htmlwindowname='*' title='_RPA Automation - Documents - Contratti Aggiornati*' /&gt;" SearchSteps="Selector" Version="V2" Visibility="Interactive" WaitForReadyArgument="Complete">
+                  <uix:TargetAnchorable.Anchors>
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                      <uix:Target CVScreenId="b4e75ff1-01a7-441d-b347-ea373d9eeaae" CvTextArea="680, 404, 40, 19" CvTextArgument="Files" CvType="Text" DesignTimeRectangle="633, 385, 270, 54" ElementType="Button" FullSelectorArgument="&lt;webctrl aria-role='menuitem' parentid='command-bar-menu-id' tag='BUTTON' /&gt;" FuzzySelectorArgument="&lt;webctrl aria-role='menuitem' parentid='command-bar-menu-id' tag='BUTTON' type='' class='ms-ContextualMenu-link root-196' aaname='Files' check:innerText='&amp;#xD;&amp;#xA;Files' /&gt;" Guid="b400e133-503f-441d-928d-bc3923c39c52" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAARIAAAA6CAYAAAB8v9bMAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAFiUAABYlAUlSJPAAAAVsSURBVHhe7d3/T1V1HMfx+9f0U2vZ/Ba5tbbKdAv7IaVlaa0sbPmlflAwcaAtdcutn+wX8JditZwoQUVuuiJGClqzn9IQLWryTUD5euXCO18fz2EXdpHDPed65fB8bO9fPvcAjs3n7vmcw7mJyclJmzkTExOBJpVKMQwTk8n0fzzTZGrGVEjSD8z0Q/wZHx9nGCbmk+n/vj/prZgKSfqi/03u3LljyWRyasbGxhiGWaST3gK1we9EejsS167+Ze1tV+yfv6+5g/zCMAzDzDZqhZqhdqghCb1VUWn0IgAEpWaoHWpIQmUZHh72XgKA4NQONSShoty+fdtbBoDg1A41JDE6Omq3bt3ylgEgOLVDDUmMjIxYf3+/twwAwakdakhC5zh9fX3eMgAEp3aoIYmhoSG7efOmtwwAwakdaogLSW9vr7cMAMGpHS4kg4OD1tPT4y0DQHBqhxqS0OWb7u5ubxkAglM71BAXkq6uLm8ZAIJTO1xIdB2YkADIhtqhhriQdHZ2essAEJza4UIyMDBASABkRe1QQ0KF5Py+/fblI4/OOWfeetdGucQMxE5kIal5+llrKT9grR8fzDjnyyrs+IpVxASIochCcnbLVhsfHvFWMutqabUTq54hJkDMRB4STnOAxScnIZnrNKdu7TpiAsRITkIy12mOjvlmWYF9vWR5XmNy4cIFW/PCavuuvt5bubf2xJLH7dTJk94KgLnkLSQ65r+ffs7Jnkl7+1Vbu3aNC8LM0bpeF0ICRCOvIdExudiA9UOyY8d2+/zo0WlTVVV5378pIiTA/OU9JBJ1TPyQZBMDQgLMX95CMvMqjj9NH+6yiWTSOzI7hAR4sPISkvbauoxXczR/flH9wEKSKRqzhUSfItbc3GzvbHnbli9baitXLLeSkt3W0dHhHXGPPuPjt4sXbfu2990xOnbz5k3W0tLiHQHET15CkmtRh0RxqD11ylY9VWAVFeXW2NhoNTUnbNPrr9lL6wqtra3NO9Ksru5bK3hypX20p9TOnjljPzY02Htbi+f8twALWd5DouMzneJosg1S1CH549IlW/38c9bU9Mu0TyLUpu2bb2y2A/v3uw8H0qPmPti500p273JP1Pbp3YyeHgXEVd5DkovTHD8kCsLM2VNa6j5/Q4KERB+SfOTIp9O+Ll1VZaVt3Pjq1MNvFZId27fxYWNYVPIeknSpsTEbHwr/saF+SDJd/q2trXXvHiRISBSErcXFbm220c/Sz/RPgbQvoj0SfS+FCIi7hyYkqbunAuf2lkdyCTjKU5v+/j63F6KN1XPnfs04ra2tU6cuOo3RKdCG9S+771NY+KI1NPxAUBBrD0VI/Ij4eyNhYxJlSPR70T5IWdleG7v7jikoBcW/eqPvd+xY1bT9FSBO8h4SPyJfPbbUPa8kir/BiTIkOg3SZuorRUVZPdNWnz6mdzOKkX7HQBzlPSRtx2tcOK7Xf+8efqSv9f8G5/cjn9lkKuUdGVyUIZHTp0+7fQ/tscw8Rbly+bIb0WvacE2ntcOHD7l9FjZgEVeRhcR/dIAeETCfkEzePQUY6vhXN2tMi9DwjRtu8zUbUYdE7yp0/4jWdU+I7g3RPSL7ysrcTWf6GtF+it55aF2v636TQwc/cfeVaBOWUxvEVWQhieL+j/m+m5lN1CGRZDLprvgUbVjvXldAFBXd7ar9EP+Y6urq+x4DxFEkIUkXJgZRhQTAg5WTkMz1hLSZ4994RkiAhSknIUk/zQkyfjwICbAwRR4SAIsPIQEQGiEBEBohARAaIQEQGiEBEBohARAaIQEQGiEBEBohARAaIQEQGiEBEBohARAaIQEQGiEBEBohARDavZAM2P9QTDhKOtJA8QAAAABJRU5ErkJggg==" SearchSteps="FuzzySelector, Image, CV" />
+                    </scg:List>
+                  </uix:TargetAnchorable.Anchors>
+                </uix:TargetAnchorable>
+              </uix:NClick.Target>
+            </uix:NClick>
+            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DisplayName="Type Into 'Edit'" EmptyFieldMode="SingleLine" sap:VirtualizedContainerService.HintSize="382,254.66666666666666" sap2010:WorkflowViewState.IdRef="NTypeInto_1" InteractionMode="HardwareEvents" ScopeIdentifier="0691ea6c-d379-43fa-b351-5d3b6a57b1c0" Text="[In_FIleDetails]" Timeout="[CDbl(in_Config(&quot;ShortTimeout&quot;).ToString())]" Version="V3">
+              <uix:NTypeInto.Target>
+                <uix:TargetAnchorable DesignTimeRectangle="287, 615, 307, 25" DesignTimeScaleFactor="1.5" ElementType="InputBox" FullSelectorArgument="&lt;wnd ctrlid='1148' aaname='File name:' automationid='1148' /&gt;" FuzzySelectorArgument="&lt;wnd ctrlid='1148' /&gt;&lt;wnd ctrlid='1148' /&gt;&lt;wnd ctrlid='1148' /&gt;" Guid="71188dee-30d4-40e2-b936-93868fdea230" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAATcAAAAdCAYAAADPYivWAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAFiUAABYlAUlSJPAAAAB3SURBVHhe7dRBEQAwEAOh8286/VXEDojgBhAkNyDp53bnOaBDbkCS3IAkuQFJcgOS5AYkyQ1IkhuQJDcgSW5AktyAJLkBSXIDkuQGJMkNSJIbkCQ3IEluQJLcgCS5AUlyA5LkBiTJDUiSG5AkNyDJaECS3ICg7QE2sxyUFKbuhQAAAABJRU5ErkJggg==" InformativeScreenshot="1f051d208305144c20fe179736fedefe.png" ScopeSelectorArgument="&lt;wnd app='chrome.exe' omit:cls='*' title='Open' /&gt;" SearchSteps="Selector, FuzzySelector, Image" Version="V2" Visibility="Interactive" WaitForReadyArgument="Complete" />
+              </uix:NTypeInto.Target>
+            </uix:NTypeInto>
+            <uix:NClick ActivateBefore="True" ClickType="Single" DelayAfter="[CDbl(in_Config(&quot;MediumDelay&quot;).ToString())]" DelayBefore="[CDbl(in_Config(&quot;ShortDelay&quot;).ToString())]" DisplayName="Click '&amp;Open'" sap:VirtualizedContainerService.HintSize="382,184.66666666666666" sap2010:WorkflowViewState.IdRef="NClick_3" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="0691ea6c-d379-43fa-b351-5d3b6a57b1c0" Timeout="[CDbl(in_Config(&quot;ShortTimeout&quot;).ToString())]" Version="V3">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable BrowserURL="inoffice.sharepoint.com/sites/a_RPAAutomation/Shared%20Documents/Forms/AllItems.aspx" CVScreenId="5ea53035-c142-4d83-9f4f-f6f94c18f7c2" DesignTimeRectangle="641, 652, 132, 39" DesignTimeScaleFactor="1.5" ElementType="Button" FullSelectorArgument="&lt;wnd aaname='Open' /&gt;" Guid="43346998-2a63-4f7d-85c9-e57ae78cc284" InformativeScreenshot="6edb2b478afd245f9769de85e2a4d661.png" ScopeSelectorArgument="&lt;wnd app='chrome.exe' title='Open' /&gt;" SearchSteps="Selector" Version="V4" Visibility="Interactive" WaitForReadyArgument="Complete" />
+              </uix:NClick.Target>
+            </uix:NClick>
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="-11, -11, 1942, 1042" BrowserType="Chrome" IconBase64="iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAFiUAABYlAUlSJPAAAAEUSURBVDhPY0AHzDkFBkC8H4j/I2EQ3wCqBDcAKQLi91BN6Bgkjt8QoIL7SBqw4ftQpQjA3Nz+Hoj/48VNbciGOEC1QgBWDVgwo6UNYQMmnjz9Hxkgy/F4+f6Xmr0Qhu8DcQCGASAAMgTETtq0BS4Owry+AcgGwHAAigEXXrwEG7Lw4qX/ypOnEWPAfRQDhLv7/zcePPz//fcfYAziEzDgP4oBIGfDDAEBo1nzSDMAZCsMHHjwEC4OwqKRcdgMQPUCPiydnPFffvEqdAPAgUgwIbE2toINUFy2FqYREY3oAKjQAaQYHWtOnfPf/NgF1ESEDQAVCQDxfSAGaUDGIDEBqDL8AKjQAIjPQzWCMIiNJScyMAAAIGu1wTJAuKMAAAAASUVORK5CYII=" InformativeScreenshot="c222c5d6e6edeb04d22f3da27f4c7a25.jpg" Selector="&lt;html app='chrome.exe' title='*RPA Automation*' /&gt;" Title="_RPA Automation - Documents - Contratti Aggiornati - All Documents" Url="[in_SharePointUploadPath]" />
+      </uix:NApplicationCard.TargetApp>
+    </uix:NApplicationCard>
+  </Sequence>
+</Activity>
